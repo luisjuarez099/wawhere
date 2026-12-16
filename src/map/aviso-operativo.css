@@ -1,26 +1,26 @@
 /* Aviso del operativo de agua de Zapopan: modal y bloque de la hoja de colonia */
 
 :root {
-  --aviso-bg: #eef4f8; /* igual que --c-surface-tint */
+  --aviso-bg: #f6fafc;
   --aviso-ink: #10232f;
-  --aviso-muted: #4a5b66;
+  --aviso-muted: #5a6b75;
   --aviso-surface: #fff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --aviso-bg: #1c2e38;
-    --aviso-ink: #e8f0f4;
-    --aviso-muted: #a9bac4;
-    --aviso-surface: #122029;
+    --aviso-bg: #2b4553;
+    --aviso-ink: #f2f7fa;
+    --aviso-muted: #c3d3dc;
+    --aviso-surface: #213741;
   }
 }
 
 :root[data-theme='dark'] {
-  --aviso-bg: #1c2e38;
-  --aviso-ink: #e8f0f4;
-  --aviso-muted: #a9bac4;
-  --aviso-surface: #122029;
+  --aviso-bg: #2b4553;
+  --aviso-ink: #f2f7fa;
+  --aviso-muted: #c3d3dc;
+  --aviso-surface: #213741;
 }
 
 /* ─── Bloque fijo en la hoja de colonia ─── */

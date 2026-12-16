@@ -8,7 +8,8 @@ export interface AvisoOperativo {
   activo: boolean
   vigenteHasta?: string // último día que se muestra, AAAA-MM-DD (hora de Guadalajara)
   municipios: string[]
-  zonas: number[] // zonas del SIAPA activas
+  todoElMunicipio: boolean // true: aplica a todas las colonias del municipio, sin revisar zonas
+  zonas: number[] // zonas del SIAPA activas (se ignoran si todoElMunicipio es true)
   porcentajeMinimo: number // porcentaje mínimo de la colonia dentro de la zona
   coloniasExtra: number[] // aplican aunque el polígono no las toque
   coloniasExcluidas: number[] // nunca lo muestran
@@ -19,6 +20,7 @@ export const AVISO: AvisoOperativo = {
   id: 'zapopan-operativo-suministro-2026-10',
   activo: true,
   municipios: ['Zapopan'],
+  todoElMunicipio: true,
   zonas: [6],
   porcentajeMinimo: 0,
   coloniasExtra: [],
@@ -100,6 +102,7 @@ export function aplicaAviso(
 
   const municipios = aviso.municipios.map(normalizarMunicipio)
   if (!municipios.includes(normalizarMunicipio(colonia.municipio))) return false
+  if (aviso.todoElMunicipio) return true
 
   return zonas.some(
     (z) =>
