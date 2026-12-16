@@ -35,6 +35,7 @@ import { ROTACION_LAYERS, addRotacionLayers, setZonasHoy } from './rotacion-laye
 import { initRotacionPanel } from './rotacion-panel'
 import { initColoniaHover } from './colonia-hover'
 import { ClimaControl } from './climaLayer'
+import { mostrarMensajeNavidad } from './navidad-modal'
 import { LegendControl } from './legend-control'
 
 // Tras reportar, evita reportes repetidos por doble toque o impaciencia.
@@ -476,6 +477,8 @@ async function loadResumen(): Promise<void> {
 }
 
 map.on('load', () => {
+  // Mensaje de Navidad: cada vez que se abre el mapa
+  mostrarMensajeNavidad()
   // Raster de mapas base primero, para que queden debajo de todo lo demás
   setBasemap = addBasemaps(map)
   setBasemap(basemap)
