@@ -8,7 +8,8 @@ export interface AvisoOperativo {
   activo: boolean
   vigenteHasta?: string // último día que se muestra, AAAA-MM-DD (hora de Guadalajara)
   municipios: string[]
-  zonas: number[] // zonas del SIAPA activas
+  todoElMunicipio: boolean // true: aplica a todas las colonias del municipio, sin revisar zonas
+  zonas: number[] // zonas del SIAPA activas (se ignoran si todoElMunicipio es true)
   porcentajeMinimo: number // porcentaje mínimo de la colonia dentro de la zona
   coloniasExtra: number[] // aplican aunque el polígono no las toque
   coloniasExcluidas: number[] // nunca lo muestran
@@ -19,6 +20,7 @@ export const AVISO: AvisoOperativo = {
   id: 'zapopan-operativo-suministro-2026-10',
   activo: true,
   municipios: ['Zapopan'],
+  todoElMunicipio: true,
   zonas: [6],
   porcentajeMinimo: 0,
   coloniasExtra: [],
@@ -100,6 +102,7 @@ export function aplicaAviso(
 
   const municipios = aviso.municipios.map(normalizarMunicipio)
   if (!municipios.includes(normalizarMunicipio(colonia.municipio))) return false
+  if (aviso.todoElMunicipio) return true
 
   return zonas.some(
     (z) =>
@@ -135,7 +138,7 @@ function enlaceLlamar(): HTMLAnchorElement {
 
 function enlaceRedes(): HTMLParagraphElement {
   const p = crearElemento('p', 'aviso-nota')
-  const enlace = crearElemento('a', undefined, 'nuestra publicación de Facebook')
+  const enlace = crearElemento('a', 'aviso-enlace', 'nuestra publicación de Facebook')
   enlace.href = REDES_URL
   enlace.target = '_blank'
   enlace.rel = 'noopener noreferrer'
@@ -158,7 +161,7 @@ function crearModal(): HTMLDialogElement {
 
   const datos = crearElemento('ul', 'aviso-datos')
   datos.append(
-    dato('45', ' pipas en tres turnos, las 24 horas'),
+    dato('11', ' pipas en tres turnos, las 24 horas'),
     dato('100', ' cisternas comunitarias de 10 mil litros'),
   )
 
