@@ -1,0 +1,102 @@
+/* Mensaje de Navidad de AguaJalisco: colores fijos de la campaña (no cambian con el tema) */
+
+.navidad-modal {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #efe8dd;
+  color: #2a1d18;
+  box-shadow: 0 12px 40px rgba(42, 29, 24, 0.3);
+  overflow-y: auto;
+}
+
+.navidad-modal::backdrop {
+  background: rgba(42, 29, 24, 0.5);
+}
+
+.navidad-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 22px calc(22px + env(safe-area-inset-bottom));
+}
+
+.navidad-texto {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ─── Barra de progreso (roja) ─── */
+
+.navidad-barra {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.navidad-barra-texto {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navidad-barra-pista {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(225, 26, 69, 0.18);
+  overflow: hidden;
+}
+
+.navidad-barra-relleno {
+  height: 100%;
+  border-radius: 999px;
+  background: #e11a45;
+}
+
+/* ─── Cierre con iconos ─── */
+
+.navidad-cierre {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.navidad-iconos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+}
+
+.navidad-icono {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+/* ─── Botón ─── */
+
+.navidad-seguir {
+  min-height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: #e11a45;
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.navidad-seguir:hover {
+  background: #c4153c;
+}
+
+.navidad-seguir:focus-visible {
+  outline: 3px solid #e11a45;
+  outline-offset: 3px;
+}
