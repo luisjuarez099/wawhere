@@ -1,7 +1,6 @@
 // Mensaje de Navidad de AguaJalisco: se abre al cargar el mapa, cada vez que se abre.
 // No guarda nada: no hay confeti ni "ya se mostró".
 import './navidad-modal.css'
-import { hoyGuadalajara } from './aviso-operativo'
 
 const TITULO = 'Mensaje de Navidad de AguaJalisco'
 
@@ -53,31 +52,6 @@ function crearElemento<K extends keyof HTMLElementTagNameMap>(tag: K, clase?: st
   return el
 }
 
-/** Avance del año (0–1) en la fecha de Guadalajara, para la barra. */
-function avanceDelAnio(hoy: string): number {
-  const [anio, mes, dia] = hoy.split('-').map(Number) as [number, number, number]
-  const inicio = Date.UTC(anio, 0, 1)
-  const siguiente = Date.UTC(anio + 1, 0, 1)
-  const transcurrido = (Date.UTC(anio, mes - 1, dia) - inicio) / 86_400_000
-  return transcurrido / ((siguiente - inicio) / 86_400_000)
-}
-
-function crearBarra(anio: number, porcentaje: number): HTMLDivElement {
-  const bloque = crearElemento('div', 'navidad-barra')
-  const etiqueta = crearElemento('p', 'navidad-barra-texto', `Año ${anio}: ${porcentaje}% completado`)
-  const pista = crearElemento('div', 'navidad-barra-pista')
-  pista.setAttribute('role', 'progressbar')
-  pista.setAttribute('aria-valuemin', '0')
-  pista.setAttribute('aria-valuemax', '100')
-  pista.setAttribute('aria-valuenow', String(porcentaje))
-  pista.setAttribute('aria-label', `Avance del año ${anio}`)
-  const relleno = crearElemento('div', 'navidad-barra-relleno')
-  relleno.style.width = `${porcentaje}%`
-  pista.append(relleno)
-  bloque.append(etiqueta, pista)
-  return bloque
-}
-
 function crearIconos(): HTMLSpanElement {
   const iconos = crearElemento('span', 'navidad-iconos')
   iconos.append(iconoAguaJalisco(), iconoArbolito())
@@ -88,13 +62,8 @@ function crearModal(): HTMLDialogElement {
   const dialog = crearElemento('dialog', 'navidad-modal')
   dialog.setAttribute('aria-label', TITULO)
 
-  const hoy = hoyGuadalajara()
-  const anio = Number(hoy.slice(0, 4))
-  const porcentaje = Math.round(avanceDelAnio(hoy) * 100)
-
   const cuerpo = crearElemento('div', 'navidad-cuerpo')
   for (const texto of PARRAFOS_INICIALES) cuerpo.append(crearElemento('p', 'navidad-texto', texto))
-  cuerpo.append(crearBarra(anio, porcentaje))
   cuerpo.append(crearElemento('p', 'navidad-texto', PARRAFO_FINAL_1))
 
   const final = crearElemento('p', 'navidad-texto navidad-cierre')
