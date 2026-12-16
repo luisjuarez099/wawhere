@@ -19,41 +19,25 @@
 .navidad-cuerpo {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 26px 22px calc(22px + env(safe-area-inset-bottom));
+  gap: 20px; /* aire entre párrafos para que no se vea amontonado */
+  padding: 34px 28px calc(26px + env(safe-area-inset-bottom));
 }
 
 .navidad-texto {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
+  font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  color: #3a2a23;
+  text-wrap: pretty;
 }
 
-/* ─── Barra de progreso (roja) ─── */
-
-.navidad-barra {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.navidad-barra-texto {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.navidad-barra-pista {
-  height: 12px;
-  border-radius: 999px;
-  background: rgba(225, 26, 69, 0.18);
-  overflow: hidden;
-}
-
-.navidad-barra-relleno {
-  height: 100%;
-  border-radius: 999px;
-  background: #e11a45;
+/* El primer párrafo abre el mensaje: un poco más grande */
+.navidad-texto:first-child {
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: #2a1d18;
 }
 
 /* ─── Cierre con iconos ─── */
@@ -62,7 +46,18 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(225, 26, 69, 0.25);
+  font-family: var(--font-display, 'Bricolage Grotesque', system-ui, sans-serif);
+  font-size: 19px;
+  line-height: 1.35;
+  color: #e11a45;
+}
+
+.navidad-cierre b {
+  font-weight: 700;
 }
 
 .navidad-iconos {
@@ -73,8 +68,8 @@
 }
 
 .navidad-icono {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   flex: none;
 }
 
