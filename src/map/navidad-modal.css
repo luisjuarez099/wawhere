@@ -9,7 +9,13 @@
   background: #efe8dd;
   color: #2a1d18;
   box-shadow: 0 12px 40px rgba(42, 29, 24, 0.3);
-  overflow-y: auto;
+  overflow: hidden; /* el scroll vive solo en el mensaje */
+}
+
+/* Solo abierto: display flex en el dialog cerrado lo dejaría visible */
+.navidad-modal[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 .navidad-modal::backdrop {
@@ -20,7 +26,37 @@
   display: flex;
   flex-direction: column;
   gap: 20px; /* aire entre párrafos para que no se vea amontonado */
-  padding: 34px 28px calc(26px + env(safe-area-inset-bottom));
+  flex: 1 1 auto;
+  min-height: 0; /* sin esto el flex no deja que el mensaje se encoja y haga scroll */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 34px 28px 24px;
+  /* Barra de desplazamiento visible, en rojo suave */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(225, 26, 69, 0.55) transparent;
+}
+
+.navidad-cuerpo::-webkit-scrollbar {
+  width: 8px;
+}
+
+.navidad-cuerpo::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.navidad-cuerpo::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(225, 26, 69, 0.55);
+}
+
+/* Pie fijo con el botón */
+.navidad-pie {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 28px calc(20px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(42, 29, 24, 0.1);
+  background: #efe8dd;
 }
 
 .navidad-texto {

@@ -72,9 +72,11 @@ function crearModal(): HTMLDialogElement {
 
   const seguir = crearElemento('button', 'navidad-seguir', 'Seguir en el mapa')
   seguir.type = 'button'
-  cuerpo.append(seguir)
+  // El botón va fuera del área con scroll: siempre visible abajo
+  const pie = crearElemento('div', 'navidad-pie')
+  pie.append(seguir)
 
-  dialog.append(cuerpo)
+  dialog.append(cuerpo, pie)
 
   seguir.addEventListener('click', () => dialog.close())
   // Clic en el fondo cierra el mensaje
