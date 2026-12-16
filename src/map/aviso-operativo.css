@@ -49,7 +49,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px; /* más de 44 px para tocar bien */
+  min-height: 52px;
+  /* más de 44 px para tocar bien */
   padding: 0 16px;
   border-radius: var(--r-card);
   background: var(--c-primary);
@@ -118,6 +119,36 @@
   color: var(--aviso-muted);
 }
 
+/* Link a la publicación de Facebook dentro de la nota */
+.aviso-enlace {
+  color: #5aa9e6;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.aviso-enlace:hover {
+  color: #8cc4f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .aviso-enlace {
+    color: #9fd3ff;
+  }
+
+  :root:not([data-theme='light']) .aviso-enlace:hover {
+    color: #c4e6ff;
+  }
+}
+
+:root[data-theme='dark'] .aviso-enlace {
+  color: #9fd3ff;
+}
+
+:root[data-theme='dark'] .aviso-enlace:hover {
+  color: #c4e6ff;
+}
+
 .aviso-datos {
   display: grid;
   gap: 8px;
@@ -155,6 +186,7 @@
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: none;

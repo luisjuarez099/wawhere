@@ -138,7 +138,7 @@ function enlaceLlamar(): HTMLAnchorElement {
 
 function enlaceRedes(): HTMLParagraphElement {
   const p = crearElemento('p', 'aviso-nota')
-  const enlace = crearElemento('a', undefined, 'nuestra publicación de Facebook')
+  const enlace = crearElemento('a', 'aviso-enlace', 'nuestra publicación de Facebook')
   enlace.href = REDES_URL
   enlace.target = '_blank'
   enlace.rel = 'noopener noreferrer'
@@ -161,7 +161,7 @@ function crearModal(): HTMLDialogElement {
 
   const datos = crearElemento('ul', 'aviso-datos')
   datos.append(
-    dato('45', ' pipas en tres turnos, las 24 horas'),
+    dato('11', ' pipas en tres turnos, las 24 horas'),
     dato('100', ' cisternas comunitarias de 10 mil litros'),
   )
 
